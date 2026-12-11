@@ -25,10 +25,14 @@ async def gerar_pix(interaction):
         await interaction.followup.send("Erro ao gerar PIX", ephemeral=True)
         return
     embed = discord.Embed(
-        title="PAGAMENTO - SYSTEM STORE",
-        description="Nitro 1 Mes - R$ 25,00",
-        color=0x0099FF
+    title="Pagamento via PIX | SYSTEM STORE",
+    description="Para concluir sua compra, realize o pagamento utilizando o código PIX abaixo.\n\nApós a confirmação do pagamento, seu produto será liberado automaticamente.",
+    color=0x0099FF
     )
+    embed.add_field(name="Produto", value="Nitro 1 Mês - R$ 25,00", inline=False)
+    embed.add_field(name="Instruções", value="1. Copie o código PIX\n2. Abra o aplicativo do seu banco\n3. Realize o pagamento", inline=False)
+    embed.add_field(name="Código PIX", value=f"```{pix}```", inline=False)
+    embed.set_footer(text="SYSTEM STORE • Pagamento seguro via PIX")
     import qrcode
     import io
     qr = qrcode.make(pix)
