@@ -66,9 +66,15 @@ async def on_ready():
 @bot.tree.command(name="setup_loja", description="Posta a loja")
 async def setup_loja(interaction):
     embed = discord.Embed(
-        title="SYSTEM STORE - NITRO",
-        description="Nitro 1 Mes - R$ 25,00\nClique no botao para comprar",
-        color=0x0099FF
+    title="💎 SYSTEM STORE — NITRO",
+    description="**Nitro 1 Mês — R$ 25,00**\n\n✅ Entrega automática\n✅ Ativação em até 5 minutos\n✅ Suporte rápido\n✅ Pagamento via PIX",
+    color=0x0B3DFF
+)
+embed.set_image(url="https://cdn.discordapp.com/attachments/1107487284242170016/1581037869236101241/ad9ff843-6142-470e-915f-a20b2f4b929d.jpg?ex=6b1da7c2&is=6b1c5642&hm=e1ae9b088d519b27a3a6042300d98bfa11e5f7944384b93e3e121c13095087bc&")
+embed.add_field(name="💰 Preço", value="**R$ 25,00**", inline=True)
+embed.add_field(name="⚡ Entrega", value="Automática", inline=True)
+embed.add_field(name="🛒 Como comprar", value="Clique no botão abaixo e pague o PIX", inline=False)
+embed.set_footer(text="SYSTEM STORE • Pagamento 100% seguro")
     )
     await interaction.response.send_message(embed=embed, view=ComprarView())
 
