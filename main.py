@@ -29,8 +29,17 @@ async def gerar_pix(interaction):
         description="Nitro 1 Mes - R$ 25,00",
         color=0x0099FF
     )
-    embed.add_field(name="PIX", value=pix, inline=False)
-    await interaction.followup.send(embed=embed, ephemeral=True)
+    import qrcode
+    import io
+    qr = qrcode.make(pix)
+    buffer = io.BytesIO()
+    qr.save(buffer, format="PNG")
+    buffer.seek(0)
+    file = discord.File(buffer, filename="pix.png")
+    embed.set_image(url="attachment://pix.png")
+    embed.add_field(name="PIX Copia e Cola", value="Escaneia o QR ou copia o código abaixo", inline=False)
+    await interaction.followup.send(embed=embed, file=file, ephemeral=True)
+    await interaction.followup.send(f"```\n{pix}\n```", ephemeral=True)
 
 class ComprarView(discord.ui.View):
     def __init__(self):
