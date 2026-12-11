@@ -18,9 +18,13 @@ async def gerar_pix(interaction):
         "payer": {"email": "nescaudelas38600@gmail.com"}
     }
     payment = sdk.payment().create(payment_data)
+    print("MP DEBUG:", payment)
     resp = payment.get("response", {})
     pix_data = resp.get("point_of_interaction", {}).get("transaction_data", {})
     pix = pix_data.get("qr_code", "")
+    if not pix:
+        await interaction.followup.send(f"DEBUG MP status={payment.get('status')} resp={resp}", ephemeral=True)
+        return
     if payment.get("status") != 201:
         await interaction.followup.send("Erro ao gerar PIX", ephemeral=True)
         return
