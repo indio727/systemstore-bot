@@ -27,7 +27,7 @@ async def comprar(interaction: discord.Interaction):
     resp = payment.get("response", {})
     pix_data = resp.get("point_of_interaction", {}).get("transaction_data", {})
     pix = pix_data.get("qr_code", "") 
-    if not resp.get("ok"):
+    if payment.get("status") != 201:
             msg = f"Erro MP: {resp.get('message', resp)}"
             await interaction.response.send_message(msg, ephemeral=True)
             return
