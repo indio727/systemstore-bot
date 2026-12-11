@@ -28,8 +28,8 @@ async def comprar(interaction: discord.Interaction):
     pix_data = resp.get("point_of_interaction", {}).get("transaction_data", {})
     pix = pix_data.get("qr_code", "")
     if not pix:
-    await interaction.response.send_message(...)(f"Erro MP: {resp.get('message', resp)}", ephemeral=True)
-    return
+        await interaction.response.send_message(...)(f"Erro MP: {resp.get('message', resp)}", ephemeral=True)
+        return
     embed = discord.Embed(
         title="PAGAMENTO - SYSTEM STORE",
         description=f"Nitro 1 Mes - R$ 25,00\n\nPix copia e cola:\n`{pix}`\n\nApos pagar, mande o comprovante!",
