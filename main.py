@@ -31,7 +31,6 @@ async def gerar_pix(interaction):
     )
     embed.add_field(name="Produto", value="Nitro 1 Mês - R$ 25,00", inline=False)
     embed.add_field(name="Instruções", value="1. Copie o código PIX\n2. Abra o aplicativo do seu banco\n3. Realize o pagamento", inline=False)
-    embed.add_field(name="Código PIX", value=f"```{pix}```", inline=False)
     embed.set_footer(text="SYSTEM STORE • Pagamento seguro via PIX")
     import qrcode
     import io
