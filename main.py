@@ -7,35 +7,38 @@ DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
 MP_TOKEN = os.getenv("MP_TOKEN")
 
 sdk = mercadopago.SDK(MP_TOKEN)
-bot = commands.Bot(command_prefix="!", intents=discord.Intents.all())
+bot = commands.Bot(command_prefix="!", intents=discord.Intents.default())
 
-@bot.event
-async def on_ready():
-    await bot.tree.sync()
-    print(f"Bot online: {bot.user}")
-
-@bot.tree.command(name="comprar", description="Comprar Nitro 1 Mes")
-async def comprar(interaction: discord.Interaction):
+async def gerar_pix(interaction):
     payment_data = {
         "transaction_amount": 25.00,
         "description": "Nitro 1 Mes - SYSTEM STORE",
         "payment_method_id": "pix",
-        "payer": {"email": "nescaudelas386@gmail.com"},
+        "payer": {"email": "nescaudelas3860@gmail.com"}
     }
     payment = sdk.payment().create(payment_data)
-    print("MP RESPONSE:", payment)
     resp = payment.get("response", {})
     pix_data = resp.get("point_of_interaction", {}).get("transaction_data", {})
-    pix = pix_data.get("qr_code", "") 
+    pix = pix_data.get("qr_code", "")
+
     if payment.get("status") != 201:
-            msg = f"Erro MP: {resp.get('message', resp)}"
-            await interaction.response.send_message(msg, ephemeral=True)
-            return
+        await interaction.followup.send(f"Erro MP: {resp.get('message')}", ephemeral=True)
+        return
+
     embed = discord.Embed(
         title="PAGAMENTO - SYSTEM STORE",
-        description=f"Nitro 1 Mes - R$ 25,00\n\nPix copia e cola:\n`{pix}`\n\nApos pagar, mande o comprovante!",
+        description=f"Nitro 1 Mes - R$ 25,00\n\n**Pix Copia e Cola:**\n```{pix}```\n\nPague e envie o comprovante aqui!",
         color=0x0099FF
     )
-    await interaction.response.send_message(embed=embed, ephemeral=True)
+    await interaction.followup.send(embed=embed, ephemeral=True)
 
-bot.run(DISCORD_TOKEN)
+class ComprarView(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)
+
+    @discord.ui.button(label="🛒 COMPRAR - R$ 25,00", style=discord.ButtonStyle.green, custom_id="comprar_nitro")
+    async def comprar(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await interaction.response.defer(ephemeral=True)
+        await gerar_pix(interaction)
+
+@bot.event
