@@ -23,7 +23,13 @@ async def comprar(interaction: discord.Interaction):
         "payer": {"email": "nescaudelas386@gmail.com"},
     }
     payment = sdk.payment().create(payment_data)
-    pix = payment["response"]["point_of_interaction"]["transaction_data"]["qr_code"]
+    print("MP RESPONSE:", payment)
+    resp = payment.get("response", {})
+    pix_data = resp.get("point_of_interaction", {}).get("transaction_data", {})
+    pix = pix_data.get("qr_code", "")
+    if not pix:
+    await interaction.response.send_message(...)(f"Erro MP: {resp.get('message', resp)}", ephemeral=True)
+    return
     embed = discord.Embed(
         title="PAGAMENTO - SYSTEM STORE",
         description=f"Nitro 1 Mes - R$ 25,00\n\nPix copia e cola:\n`{pix}`\n\nApos pagar, mande o comprovante!",
