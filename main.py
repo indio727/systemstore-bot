@@ -20,7 +20,7 @@ async def comprar(interaction: discord.Interaction):
         "transaction_amount": 25.00,
         "description": "Nitro 1 Mes - SYSTEM STORE",
         "payment_method_id": "pix",
-        "payer": {"email": "cliente@systemstore.com"}
+        "payer": {"email": "nescaudelas386@gmail.com"},
     }
     payment = sdk.payment().create(payment_data)
     pix = payment["response"]["point_of_interaction"]["transaction_data"]["qr_code"]
