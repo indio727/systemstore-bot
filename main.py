@@ -1,0 +1,34 @@
+import os
+import discord
+from discord.ext import commands
+import mercadopago
+
+DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
+MP_TOKEN = os.getenv("MP_TOKEN")
+
+sdk = mercadopago.SDK(MP_TOKEN)
+bot = commands.Bot(command_prefix="!", intents=discord.Intents.all())
+
+@bot.event
+async def on_ready():
+    await bot.tree.sync()
+    print(f"Bot online: {bot.user}")
+
+@bot.tree.command(name="comprar", description="Comprar Nitro 1 Mes")
+async def comprar(interaction: discord.Interaction):
+    payment_data = {
+        "transaction_amount": 25.00,
+        "description": "Nitro 1 Mes - SYSTEM STORE",
+        "payment_method_id": "pix",
+        "payer": {"email": "cliente@systemstore.com"}
+    }
+    payment = sdk.payment().create(payment_data)
+    pix = payment["response"]["point_of_interaction"]["transaction_data"]["qr_code"]
+    embed = discord.Embed(
+        title="PAGAMENTO - SYSTEM STORE",
+        description=f"Nitro 1 Mes - R$ 25,00\n\nPix copia e cola:\n`{pix}`\n\nApos pagar, mande o comprovante!",
+        color=0x0099FF
+    )
+    await interaction.response.send_message(embed=embed, ephemeral=True)
+
+bot.run(DISCORD_TOKEN)
