@@ -19,7 +19,7 @@ async def gerar_pix(interaction):
     }
     payment = sdk.payment().create(payment_data)
     resp = payment.get("response", {})
-    pix_data = resp.get("point_of_interaction", {})
+    pix_data = resp.get("point_of_interaction", {}).get("transaction_data", {})
     pix = pix_data.get("qr_code", "")
     if payment.get("status") != 201:
         await interaction.followup.send("Erro ao gerar PIX", ephemeral=True)
