@@ -75,6 +75,7 @@ class ComprarView(discord.ui.View):
 @bot.event
 async def on_ready():
     print(f"Logado como {bot.user}")
+    bot.add_view(ComprarView())
     try:
         synced = await bot.tree.sync()
         print(f"Sincronizado {len(synced)} comandos")
